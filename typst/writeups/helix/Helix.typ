@@ -57,7 +57,7 @@
   In `NiFi` kom ik de volgende onderdelen tegen die mogelijk interessant zijn:
 
   - In `flow.json` (was gz dus `gunzip`) staat een password met
-    - `enc{dcd7740e6bc394689894cc46d8803a1833713d18c778a0f5d8c8db2b0a61e54a49293afc9ea186410e271a26f031476d5a94}`
+    - `enc{dcd <SNIP> a94}`
   - `nifi.properties` staat
     - `key:TUHh+YHA30zmdlcA8xq/elNBLPkO03Nl`
     - `algorithm:NIFI_PBKDF2_AES_GCM_256`

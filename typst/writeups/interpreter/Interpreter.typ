@@ -3,7 +3,8 @@
 #document(
   "/writeups/interpreter.html",
   title: "Interpreter",
-  date: datetime(year: 2022, month: 1, day: 1),
+  date: datetime(year: 2026, month: 2, day: 22),
+  keywords: ("linux", "medium"),
 )[
   #show: article
 

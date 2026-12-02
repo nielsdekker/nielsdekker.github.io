@@ -23,7 +23,7 @@ bundle:
 
 	@echo "[bundle] Adding static assets"
 	@for f in $$(find ./static -type f); do \
-		echo "#asset(\"$$f\", read(\"$$f\"))" >> bundle.typ; \
+		echo "#asset(\"$$f\", read(\"$$f\", encoding: none))" >> bundle.typ; \
 	done
 
 	@echo "[bundle] Adding typst files"

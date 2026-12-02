@@ -1,91 +1,199 @@
-:root {
-	--fg: #29261F;
-	--bg: #FFFAF4;
-	--primary: #D89E7F;
-	--secondary: #465D9B;
+@font-face {
+    font-family: "Silkscreen";
+    src: 
+        local("Silkscreen"),
+        url("/static/fonts/Silkscreen/Silkscreen-Regular.ttf");
 }
 
-@media(prefers-color-scheme: dark) {
-	:root {
-		--fg: #FFFAF4;
-		--bg: #29261F;
-	}
+:root {
+    color-scheme: light dark;
+    --c-black: #000; 
+    --c-white: #FFF;
+    --c-gray: light-dark(#EEE, #333);
+    --c-red: light-dark(#DA1C32, #FF6A7B);
+    --c-green: light-dark(#149723, #1CDA32); 
+    --c-blue: light-dark(#1C2FDA, #B4CEFF);
+    --c-yellow: light-dark(#ADAA00, #DAD61C);
+
+    --f-default: "sans-serif";
+    --f-pixel: "Silkscreen";
+
+    --mask-border: linear-gradient(#000 0 0) center / 100% calc(100% - 16px) no-repeat, linear-gradient(#000 0 0) center / calc(100% - 16px) 100% no-repeat;
 }
 
 html, body {
 	margin: 0;
 	padding: 0;
-	font-family: "Adwaita Sans";
-	background-color: var(--bg);
-	color: var(--fg);
+    font-size: 16px;
+	font-family: var(--f-default);
+    width: 100%;
+    height: 100%;
+
+    color: light-dark(var(--c-black), var(--c-white));
+    background: light-dark(var(--c-white), var(--c-black));
 }
 
 body {
-	display: grid;
-	grid-template-columns: 1fr minmax(auto, 40rem) 1fr;
-	padding: 2rem;
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) 50rem minmax(10rem, 1fr);
+    gap: 8px;
+
+    > nav {
+        background-color: var(--c-gray);
+        height: 100%;
+        position: relative;
+        display: grid;
+        grid-template-columns: 100%;
+        gap: 8px;
+        align-content: start;
+        text-align: right;
+        padding: 32px;
+
+        > svg {
+            color: var(--c-gray);
+            position: absolute;
+            right: 0;
+            transform: translateX(100%);
+            width: 128px;
+            height: 128px;
+        }
+    }
+
+    > main { 
+        position: relative; 
+        padding: 32px;
+
+        pre {
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+
+        code {
+            white-space: pre-wrap;
+            background: var(--c-gray);
+        }
+
+        h1,h2,h3,h4,h5,h6 {
+            margin: 0;
+            font-family: var(--f-pixel);
+            color: var(--c-blue);
+        }
+
+        time { font-style: italic; }
+
+        article {
+            header {
+                h1,h2,h3 {
+                    font-size: 48px;
+                    color: var(--c-red);
+                }
+            }
+
+            blockquote {
+	            margin-left: 0;
+	            border-left: 8px solid var(--c-blue);
+	            padding-left: 8px;
+	            font-style: italic;
+            }
+        }
+
+        .neofetch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            > .neofetch-left {
+                justify-self: center;
+                svg {
+                    width: 256px;
+                    height: 256px;
+                }
+            }
+            > .neofetch-right {
+                a { color: inherit }
+                svg { padding-right: 8px; }
+
+                span {
+                    display: block;
+                    font-size: 24px;
+                }
+            }
+        }
+
+        .writeup-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+
+            > a {
+                display: block;
+                position: relative;
+                height: 64px;
+                border: 8px solid var(--c-blue);
+                mask: var(--mask-border);
+                padding-left: 8px;
+                box-sizing: border-box;
+                color: inherit;
+
+                > svg {
+                    position: absolute;
+                    top: 0px;
+                    right: 0px;
+                    height: 48px;
+                    width: 48px;
+                    filter: grayscale(100%);
+                }
+
+                > header {
+                    display: grid;
+                    font-size: 24px;
+                    font-family: var(--f-pixel);
+                    line-height: .8em;
+                    margin-top: 4px;
+
+                    > time {
+                        font-size: 16px;
+                        font-family: var(--f-default);
+                    }
+                }
+
+                &.writeup-easy { border-color: var(--c-green); }
+                &.writeup-medium { border-color: var(--c-yellow); }
+                &.writeup-hard { border-color: var(--c-red); }
+                &.writeup-insane { /* TODO Hier wil ik een rainbow effect van maken */ border-color: var(--c-red); }
+
+                &:hover{
+                    > svg {
+                        filter: grayscale(0%);
+                    }
+
+                }
+            }
+        }
+    }
 }
 
-body > nav {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: .3em;
-	align-content: flex-start;
-	padding: 0 3rem;
-	text-align: right;
-}
-
-article {
-	header {
-		h1 { color: var(--primary) }
-		time { font-style: italic }
-	}
-}
-
-h1,h2,h3,h4,h5 {
-	margin: 0;
-	margin-bottom: .3em;
-	color: var(--secondary);
-}
-
-blockquote {
-	margin-left: 0;
-	border-left: .3em solid var(--primary);
-	padding-left: .6em;
-	font-style: italic;
-}
+svg { vertical-align: center; }
 
 a {
-	color: var(--fg);
-	text-decoration: underline;
-	text-decoration-color: var(--primary);
+    text-decoration: none;
+    color: var(--c-blue);
 
-	&:hover {
-		font-weight: bold;
-	}
+    &:hover {
+        text-decoration: underline;
+    }
 }
 
-code {
-	white-space: preserve;
-}
+pre {
+    padding: 16px 8px;
+    background: var(--c-gray);
+    mask: var(--mask-border);
 
-.writeup-container {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 1rem;
-	width: 100%;
-	flex-wrap: wrap;
-
-	a {
-		display: block;
-		width: 100%;
-		padding: 1rem;
-		border: 1px solid var(--fg);
-		box-sizing: border-box;
-		border-radius: 1rem;
-
-		&.writeup-easy { border-color: #0F0; }
-		&.writeup-medium { border-color: #FF0; }
-		&.writeup-hard { border-color: #F00; }
-	}
+    /* Hacky, typst support geen css vars voor syntax thema's dus hier worden
+     * heel specifiek de thema kleuren overschreven met de CSS vars */
+    > code {
+        span[style="color: #ff0000"] { color: var(--c-red) !important; }
+        span[style="color: #0000ff"] { color: var(--c-blue) !important; }
+        span[style="color: #ff00ff"] { color: var(--c-yellow) !important; }
+        span[style="color: #00ff00"] { color: var(--c-green) !important; }
+    }
 }
