@@ -2,8 +2,7 @@
 name: Deploy static content to Pages
 
 on:
-  push:
-  # Allows you to run this workflow manually from the Actions tab
+  # Build alleen met een custom actie
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -12,14 +11,12 @@ permissions:
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# Voorkom meerdere builds tegelijk
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
   deploy:
     environment:
       name: github-pages
@@ -29,12 +26,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build
+      - name: Bouw spul
         env:
           TYPST_ARCH: typst-x86_64-unknown-linux-musl
         run: |
           # Download typst zodat alles gebouwd kan worden
-          wget "https://github.com/typst/typst/releases/download/v0.15.1/$TYPST_ARCH.tar.xz"
+          wget -q "https://github.com/typst/typst/releases/download/v0.15.1/$TYPST_ARCH.tar.xz"
           tar xvf $TYPST_ARCH.tar.xz
           export PATH="$(pwd)/${TYPST_ARCH}:${PATH}"
 
@@ -44,14 +41,13 @@ jobs:
           # Debug log alles
           find ./html -type f 
 
-      # - name: Setup Pages
-      #   uses: actions/configure-pages@v5
-      # - name: Upload artifact
-      #   uses: actions/upload-pages-artifact@v3
-      #   with:
-      #     # Upload entire repository
-      #     path: '.'
-      # - name: Deploy to GitHub Pages
-      #   id: deployment
-      #   uses: actions/deploy-pages@v5
+      - name: Upload spul
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload de build output
+          path: './html'
+
+      - name: Deploy spul
+        id: deployment
+        uses: actions/deploy-pages@v5
 
