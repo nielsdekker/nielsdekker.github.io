@@ -34,8 +34,8 @@ jobs:
           TYPST_ARCH: typst-x86_64-unknown-linux-musl
         run: |
           # Download typst zodat alles gebouwd kan worden
-          wget "https://github.com/typst/typst/releases/download/v0.15.1/$TYPST_ARCH.xz"
-          tar xvf $TYPST_ARCH.xz
+          wget "https://github.com/typst/typst/releases/download/v0.15.1/$TYPST_ARCH.tar.xz"
+          tar xvf $TYPST_ARCH.tar.xz
           export PATH="$(pwd)/${TYPST_ARCH}:${PATH}"
 
           # En bouw de static assets
