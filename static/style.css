@@ -234,7 +234,7 @@ body {
                 &.writeup-easy { border-color: var(--c-green); }
                 &.writeup-medium { border-color: var(--c-yellow); }
                 &.writeup-hard { border-color: var(--c-red); }
-                &.writeup-insane { /* TODO Hier wil ik een rainbow effect van maken */ border-color: var(--c-red); }
+                &.writeup-insane { border-color: var(--c-gray); }
 
                 &:hover{
                     > svg {
