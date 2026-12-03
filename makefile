@@ -8,6 +8,13 @@ watch: bundle
 		bundle.typ \
 		./html
 
+build: bundle
+	@typst compile \
+		--format bundle \
+		--features bundle,html \
+		bundle.typ \
+		./html
+
 # Maakt de `bundle.typ`, dit is een bestand met daarin alle `.typ` bestanden en
 # ook de assets. Hiervoor wordt het volgende gehanteerd:
 #
