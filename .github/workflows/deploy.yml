@@ -1,11 +1,15 @@
 # Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+name: Deploy naar pages
 
 on:
-  # Build alleen met een custom actie
+  # Bij een push naar main
+  push: 
+    branches:
+      - "main"
+
+  # Of manueel
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
